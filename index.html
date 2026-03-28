@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Shreya</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fffaf0; 
+            --text-color: #4a4a4a;
+            --accent-color: #ff8fa3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: absolute;
+            color: rgba(255, 143, 163, 0.2);
+            font-size: 20px;
+            user-select: none;
+            animation: float 4s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+            z-index: 10;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            color: var(--accent-color);
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .question {
+            font-weight: 600;
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            display: block;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+            position: relative;
+            min-height: 160px;
+        }
+
+        button {
+            padding: 16px 32px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            width: 220px;
+            box-shadow: 0 4px 15px rgba(255, 143, 163, 0.2);
+        }
+
+        #yesBtn {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #f0f0f0;
+            color: #888;
+            position: absolute;
+            top: 70px;
+            z-index: 5;
+        }
+
+        #winMessage {
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #b0b0b0;
+            display: none;
+            font-style: italic;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="heart-container"></div>
+
+    <div class="container">
+        <h1>Hi Shreya! ✨</h1>
+        <p>I’ve really liked our vibe so far, but I think our chats deserve a better place than a dating app... don't you?</p>
+        
+        <span class="question">Can I have your number? 🥺</span>
+
+        <div class="btn-group">
+            <button id="yesBtn" onclick="handleYes()">Hn jarur jii! ❤️</button>
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">Nahi kabhi nahi! 😡</button>
+        </div>
+        
+        <p id="winMessage">Okay, fine! You caught the button. But wouldn't the pink one be more fun? 😉</p>
+    </div>
+
+    <script>
+        // Create floating hearts
+        function createHeart() {
+            const container = document.getElementById('heart-container');
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+        setInterval(createHeart, 500);
+
+        let moveCount = 0;
+        const noBtn = document.getElementById('noBtn');
+        const winMessage = document.getElementById('winMessage');
+
+        function moveButton() {
+            if (moveCount < 6) {
+                const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 50);
+                const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 50);
+                
+                noBtn.style.position = 'fixed';
+                noBtn.style.left = x + 'px';
+                noBtn.style.top = y + 'px';
+                
+                moveCount++;
+            } else {
+                noBtn.style.position = 'static';
+                noBtn.style.opacity = '0.5';
+                winMessage.style.display = 'block';
+            }
+        }
+
+        function handleYes() {
+            const myNumber = "917905929107"; 
+            // The "Interesting Message"
+            const message = encodeURIComponent("Hey Adarsh! You definitely win for the most creative way to ask for a number. Let's chat here! ✨");
+            window.location.href = `https://wa.me/${myNumber}?text=${message}`;
+        }
+    </script>
+</body>
+</html>
